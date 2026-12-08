@@ -31,6 +31,6 @@ function calculateTotal(price, quantity) {
     });
 }
 
-function calculateTotal(price, quantity) {
+/*function calculateTotal(price, quantity) {
     return (price * quantity) + calculateTax(price * quantity);
 }
