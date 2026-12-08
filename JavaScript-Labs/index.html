@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Danh sách các bài lab JavaScript của Nguyễn Ngọc Hoàng Châu.">
+    <meta name="theme-color" content="#131921">
+    <title>JavaScript | Góc học tập</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #131921;
+            --glass: rgba(35, 47, 62, 0.78);
+            --line: rgba(255, 255, 255, 0.15);
+            --orange: #FF9900;
+            --blue: #00A8E1;
+            --text: #FFFFFF;
+            --muted: #D5D9D9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(255, 153, 0, 0.14), transparent 34rem),
+                radial-gradient(ellipse at 100% 100%, rgba(0, 168, 225, 0.13), transparent 36rem),
+                var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(100% - 36px, 860px);
+            margin-inline: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(19, 25, 33, 0.82);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+        }
+
+        nav {
+            display: flex;
+            min-height: 66px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        .brand {
+            font-weight: 700;
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        main {
+            padding-block: 54px 80px;
+        }
+
+        .intro,
+        .lab-group {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background-color: var(--glass);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+        }
+
+        .intro {
+            margin-bottom: 24px;
+            padding: clamp(24px, 6vw, 44px);
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: var(--blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            line-height: 1.1;
+        }
+
+        .intro p:last-child {
+            max-width: 620px;
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .lab-group {
+            padding: 22px;
+        }
+
+        .lab-group h2 {
+            margin: 0 0 4px;
+            font-size: 1.25rem;
+        }
+
+        .lab-group p {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        ul {
+            display: grid;
+            gap: 9px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li a {
+            display: flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 11px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: rgba(19, 25, 33, 0.55);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        li a:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 153, 0, 0.55);
+        }
+
+        li a span:last-child {
+            color: var(--orange);
+        }
+
+        footer {
+            padding-bottom: 32px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .lab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container" aria-label="Điều hướng chính">
+            <a class="brand" href="../index.html">GÓC HỌC TẬP · CHÂU</a>
+            <a class="back-link" href="../index.html">← Trang chủ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Lập trình web</p>
+            <h1 id="page-title">JavaScript</h1>
+            <p>Các bài lab về cú pháp JavaScript, thao tác DOM, sự kiện và jQuery. Chọn chương để xem các bài thực hành.</p>
+        </section>
+
+        <div class="lab-grid">
+            <section class="lab-group" aria-labelledby="lab8-title">
+                <h2 id="lab8-title">Lab 8</h2>
+                <p>Nền tảng ngôn ngữ JavaScript</p>
+                <ul>
+                    <li><a href="lab8/exercise.html"><span>Bài tập</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab8/lab08-walkthrough02.html"><span>Walkthrough 02</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab8/lab08-walkthrough06.html"><span>Walkthrough 06</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab8/lab08-walkthrough07.html"><span>Walkthrough 07</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab8/lab08-walkthrough08.html"><span>Walkthrough 08</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab8/lab08-walkthrough09.html"><span>Walkthrough 09</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab8/lab08-walkthrough10.html"><span>Walkthrough 10</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab8/lab08-walkthrough11.html"><span>Walkthrough 11</span><span aria-hidden="true">→</span></a></li>
+                </ul>
+            </section>
+
+            <section class="lab-group" aria-labelledby="lab9-title">
+                <h2 id="lab9-title">Lab 9</h2>
+                <p>DOM và sự kiện</p>
+                <ul>
+                    <li><a href="lab9/lab09-walkthrough01.html"><span>Walkthrough 01</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab9/lab09-walkthrough02.html"><span>Walkthrough 02</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab9/lab09-walkthrough03.html"><span>Walkthrough 03</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab9/lab09-walkthrough04.html"><span>Walkthrough 04</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab9/lab09-walkthrough05.html"><span>Walkthrough 05</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab9/lab09-walkthrough07.html"><span>Walkthrough 07</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab9/lab09-walkthrough08.html"><span>Walkthrough 08</span><span aria-hidden="true">→</span></a></li>
+                </ul>
+            </section>
+
+            <section class="lab-group" aria-labelledby="lab10-title">
+                <h2 id="lab10-title">Lab 10</h2>
+                <p>JavaScript và jQuery</p>
+                <ul>
+                    <li><a href="lab10/lab10-walkthrough01.html"><span>Walkthrough 01</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough03.html"><span>Walkthrough 03</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough04.html"><span>Walkthrough 04</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough05.html"><span>Walkthrough 05</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough06.html"><span>Walkthrough 06</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough07.html"><span>Walkthrough 07</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough08.html"><span>Walkthrough 08</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough09.html"><span>Walkthrough 09</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="lab10/lab10-walkthrough10.html"><span>Walkthrough 10</span><span aria-hidden="true">→</span></a></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="container">Nguyễn Ngọc Hoàng Châu · Góc học tập</footer>
+</body>
+
+</html>

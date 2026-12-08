@@ -4,53 +4,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Portfolio của Nguyễn Ngọc Hoàng Châu — Senior Graphic Designer, Visual & Creative Designer.">
-    <meta name="theme-color" content="#f3f0e9">
-    <title>Nguyễn Ngọc Hoàng Châu — Visual & Creative Designer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Font Space Grotesk cho Heading (Tech/Brutalist) và Inter cho Body text -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap"
-        rel="stylesheet">
-
+    <meta name="description" content="Góc học tập của sinh viên Nguyễn Ngọc Hoàng Châu: CSS cơ bản và JavaScript.">
+    <meta name="theme-color" content="#131921">
+    <title>Nguyễn Ngọc Hoàng Châu | Góc học tập</title>
     <style>
         :root {
-            --bg-color: #f3f0e9;
-            --surface: #e9e5dc;
-            --text-main: #22231f;
-            --text-muted: #74746d;
-            --accent: #a64e37;
-            --line: rgba(34, 35, 31, 0.16);
-            --cursor-size: 8px;
-            --trail-size: 40px;
+            color-scheme: dark;
+            --amz-dark-bg: #131921;
+            --amz-navy: #232F3E;
+            --amz-orange: #FF9900;
+            --amz-orange-hover: #FA8900;
+            --amz-prime-blue: #00A8E1;
+            --glass-bg: rgba(35, 47, 62, 0.72);
+            --glass-bg-hover: rgba(35, 47, 62, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-border-accent: rgba(255, 153, 0, 0.55);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+            --text-primary: #FFFFFF;
+            --text-secondary: #D5D9D9;
         }
 
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
-            cursor: none;
-            /* Ẩn cursor mặc định trên toàn trang */
         }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
+        html {
             scroll-behavior: smooth;
         }
 
-        h1,
-        h2,
-        h3,
-        h4,
-        .brand-font {
-            font-family: 'Space Grotesk', sans-serif;
-            text-transform: uppercase;
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--amz-dark-bg);
+            color: var(--text-primary);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
         }
 
         a {
@@ -58,1277 +47,373 @@
             text-decoration: none;
         }
 
-        /* CUSTOM CURSOR */
-        .cursor-dot,
-        .cursor-trail {
+        a:focus-visible {
+            outline: 3px solid var(--amz-orange);
+            outline-offset: 4px;
+        }
+
+        .ambient-glow {
             position: fixed;
-            top: 0;
-            left: 0;
+            z-index: -1;
+            width: 360px;
+            height: 360px;
             border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.28;
             pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
         }
 
-        .cursor-dot {
-            width: var(--cursor-size);
-            height: var(--cursor-size);
-            background-color: var(--accent);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
-            opacity: 0;
+        .glow-orange {
+            top: -150px;
+            left: -100px;
+            background: var(--amz-orange);
         }
 
-        .cursor-trail {
-            width: var(--trail-size);
-            height: var(--trail-size);
-            border: 1px solid rgba(166, 78, 55, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-            opacity: 0;
+        .glow-blue {
+            right: -150px;
+            bottom: -180px;
+            background: var(--amz-prime-blue);
         }
 
-        .cursor-text {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 10px;
-            font-weight: 700;
-            color: #fff;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        /* Trạng thái Hover của Cursor */
-        .cursor-trail.hover-active {
-            width: 80px;
-            height: 80px;
-            background-color: var(--accent);
-            border-color: var(--accent);
-            mix-blend-mode: normal;
-        }
-
-        .cursor-trail.hover-active .cursor-text {
-            opacity: 1;
-        }
-
-        .cursor-dot.hover-active {
-            width: 12px;
-            height: 12px;
-            opacity: 1;
-        }
-
-        .cursor-active .cursor-dot,
-        .cursor-active .cursor-trail {
-            opacity: 1;
-        }
-
-        /* SOUND TOGGLE BUTTON */
-        .sound-toggle {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: transparent;
-            border: 1px solid var(--text-muted);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            transition: border-color 0.3s;
-        }
-
-        .sound-toggle:hover {
-            border-color: var(--accent);
-        }
-
-        .bar {
-            width: 3px;
-            height: 4px;
-            background-color: var(--text-main);
-            border-radius: 2px;
-            transition: height 0.1s ease, background-color 0.3s;
-        }
-
-        .sound-toggle.playing .bar {
-            background-color: var(--accent);
-            animation: equalize 1s infinite alternate ease-in-out;
-        }
-
-        .sound-toggle.playing .bar:nth-child(1) {
-            animation-delay: 0.1s;
-        }
-
-        .sound-toggle.playing .bar:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-
-        .sound-toggle.playing .bar:nth-child(3) {
-            animation-delay: 0.2s;
-        }
-
-        @keyframes equalize {
-            0% {
-                height: 4px;
-            }
-
-            100% {
-                height: 20px;
-            }
-        }
-
-        /* LAYOUT & SECTIONS */
         .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 5vw;
+            width: min(100% - 40px, 1040px);
+            margin-inline: auto;
         }
 
-        section {
-            padding: 120px 0;
+        .glass {
+            background-color: var(--glass-bg);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
         }
 
-        /* NAVIGATION */
         header {
-            padding: 40px 5vw;
+            position: sticky;
+            z-index: 2;
+            top: 0;
+            background: rgba(19, 25, 33, 0.82);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navigation {
             display: flex;
+            min-height: 68px;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 50;
-            background: linear-gradient(to bottom, rgba(243, 240, 233, 0.96), rgba(243, 240, 233, 0));
+            gap: 20px;
         }
 
-        .logo {
-            font-size: 1.2rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links a {
-            margin-left: 40px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -4px;
-            width: 0;
-            height: 1px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* HERO SECTION */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 100px;
-        }
-
-        .hero-role {
-            color: var(--accent);
-            font-size: 1rem;
-            font-weight: 500;
-            margin-bottom: 20px;
-            letter-spacing: 2px;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 8vw, 8rem);
-            line-height: 0.9;
-            letter-spacing: -2px;
-            margin-bottom: 40px;
-            max-width: 1000px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 18px 36px;
-            background: var(--text-main);
-            color: var(--bg-color);
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            border-radius: 100px;
-            transition: background 0.3s, transform 0.3s;
-            margin-top: 20px;
-        }
-
-        .btn:hover {
-            background: var(--accent);
-            transform: translateY(-5px);
-        }
-
-        /* ABOUT SECTION */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: start;
-        }
-
-        .section-title {
-            font-size: 3rem;
-            margin-bottom: 40px;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 20px;
-        }
-
-        .about-text p {
-            font-size: 1.25rem;
-            line-height: 1.6;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .about-text p strong {
-            color: var(--text-main);
-            font-weight: 500;
-        }
-
-        /* WORKS SECTION (Asymmetric Grid) */
-        .works-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .work-card {
-            position: relative;
-            perspective: 1500px;
-            /* Cần cho hiệu ứng 3D */
-            display: block;
-        }
-
-        /* Grid spans for asymmetry */
-        .work-card:nth-child(1) {
-            grid-column: span 7;
-        }
-
-        .work-card:nth-child(2) {
-            grid-column: span 5;
-            margin-top: 120px;
-        }
-
-        .work-card:nth-child(3) {
-            grid-column: span 5;
-        }
-
-        .work-card:nth-child(4) {
-            grid-column: span 7;
-            margin-top: -120px;
-        }
-
-        .work-card-inner {
-            position: relative;
-            width: 100%;
-            border-radius: 16px;
-            overflow: hidden;
-            transform-style: preserve-3d;
-            transition: transform 0.1s ease;
-            /* Smooth out JS updates */
-            background: var(--surface);
-        }
-
-        .work-img-wrapper {
-            width: 100%;
-            padding-top: 75%;
-            /* 4:3 Aspect Ratio */
-            position: relative;
-        }
-
-        .work-img-wrapper img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        /* Ánh sáng Spotlight (Glare effect) */
-        .glare {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 60%);
-            opacity: 0;
-            pointer-events: none;
-            mix-blend-mode: overlay;
-            transition: opacity 0.3s ease;
-            transform: translateZ(1px);
-            /* Keep above image */
-        }
-
-        .work-card:hover .work-img-wrapper img {
-            transform: scale(1.05);
-        }
-
-        .work-info {
-            padding: 24px 0;
-        }
-
-        .work-tags {
-            font-size: 0.8rem;
-            color: var(--accent);
-            margin-bottom: 8px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .work-title {
-            font-size: 1.75rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        /* SKILLS SECTION */
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .skill-tag {
-            padding: 16px 32px;
-            border: 1px solid var(--line);
-            border-radius: 100px;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-        }
-
-        .skill-tag:hover {
-            border-color: var(--accent);
-            background: rgba(166, 78, 55, 0.05);
-            color: var(--accent);
-        }
-
-        /* FOOTER */
-        footer {
-            padding: 80px 0 40px;
-            border-top: 1px solid var(--line);
-            text-align: center;
-        }
-
-        .footer-cta {
-            font-size: clamp(2rem, 5vw, 4rem);
-            margin-bottom: 40px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 60px;
-        }
-
-        .footer-links a {
-            font-size: 1.2rem;
-            text-decoration: underline;
-            text-decoration-color: transparent;
-            transition: text-decoration-color 0.3s;
-        }
-
-        .footer-links a:hover {
-            text-decoration-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .hero {
-            position: relative;
-            min-height: 100svh;
-            padding-bottom: 110px;
-        }
-
-        .hero-title {
-            max-width: 1050px;
-            font-size: clamp(4rem, 11vw, 10.5rem);
-            line-height: 0.88;
-            letter-spacing: -0.075em;
-            text-transform: none;
-        }
-
-        .hero-role,
-        .eyebrow,
-        .hero-note,
-        .skill-heading {
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            font-weight: 500;
-        }
-
-        .hero-role span,
-        .title-mark,
-        .logo span,
-        .footer-cta span {
-            color: var(--accent);
-        }
-
-        .hero-intro {
-            max-width: 480px;
-            color: var(--text-muted);
-            font-size: clamp(1.05rem, 2vw, 1.35rem);
-            line-height: 1.6;
-        }
-
-        .hero-name-en {
-            margin: 20px 0 0;
-            color: var(--text-muted);
-            font-size: 0.7rem;
-            letter-spacing: 0.16em;
-        }
-
-        .hero-name-en span {
-            color: var(--accent);
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 30px;
-            margin-top: 24px;
-        }
-
-        .hero-actions .btn,
-        .hero-actions .text-link {
-            margin-top: 0;
-        }
-
-        .btn {
-            gap: 22px;
-            padding: 17px 26px;
-            background: var(--text-main);
-            color: var(--bg-color);
-            font-weight: 500;
-        }
-
-        .btn:hover {
-            background: var(--accent);
-            color: #fff;
-        }
-
-        .text-link,
-        .inline-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 8px;
+        .brand {
             font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
         }
 
-        .text-link:hover,
-        .inline-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
+        .brand span {
+            color: var(--amz-orange);
         }
 
-        .hero-note {
-            position: absolute;
-            right: 5vw;
-            bottom: 60px;
-            color: var(--text-muted);
+        .nav-link {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
         }
 
-        .section-title {
-            max-width: 750px;
-            font-size: clamp(2.5rem, 6vw, 5.5rem);
-            line-height: 0.98;
-            letter-spacing: -0.06em;
-            text-transform: none;
+        .nav-link:hover {
+            color: var(--amz-orange);
+        }
+
+        main {
+            padding-block: 48px 80px;
+        }
+
+        .hero {
+            padding: clamp(32px, 7vw, 68px);
         }
 
         .eyebrow {
-            color: var(--accent);
-            margin-bottom: 26px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 18px;
+            color: var(--amz-orange);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
         }
 
-        .about-text p {
-            color: var(--text-muted);
-            font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+        .eyebrow::before {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--amz-orange);
+            content: "";
+            box-shadow: 0 0 14px rgba(255, 153, 0, 0.8);
         }
 
-        .about-text .inline-link {
-            margin-top: 16px;
-            color: var(--text-main);
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 760px;
+            margin-bottom: 16px;
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+        }
+
+        .hero-copy {
+            max-width: 620px;
+            margin-bottom: 28px;
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+        }
+
+        .primary-link {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FF9900 0%, #E47911 100%);
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.25);
+            color: #0F1111;
+            font-weight: 700;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .primary-link:hover {
+            transform: translateY(-2px);
+            background: var(--amz-orange-hover);
+        }
+
+        .courses {
+            padding-top: 68px;
+            scroll-margin-top: 88px;
         }
 
         .section-heading {
             display: flex;
             align-items: end;
             justify-content: space-between;
-            gap: 32px;
+            gap: 16px;
+            margin-bottom: 24px;
         }
 
-        .section-aside {
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 42px;
+        .section-heading h2 {
+            margin-bottom: 4px;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+            letter-spacing: -0.03em;
         }
 
-        .works-grid {
-            gap: 52px 36px;
+        .section-heading p {
+            margin-bottom: 0;
+            color: var(--text-secondary);
         }
 
-        .work-card {
-            --pointer-x: 50%;
-            --pointer-y: 50%;
-            transition: transform 0.35s ease;
-        }
-
-        .work-card-inner {
-            border-radius: 2px;
-            transition: transform 0.12s ease-out;
-            box-shadow: 0 16px 40px rgba(34, 35, 31, 0.06);
-        }
-
-        .glare {
-            background: radial-gradient(circle at var(--pointer-x) var(--pointer-y),
-                    rgba(255, 255, 255, 0.32), transparent 42%);
-        }
-
-        .work-info {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 20px 0 0;
-        }
-
-        .work-tags {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.68rem;
-            letter-spacing: 0.13em;
-        }
-
-        .work-title {
-            font-size: clamp(1.2rem, 2vw, 1.7rem);
-            font-weight: 500;
-            letter-spacing: -0.04em;
-            text-transform: none;
-        }
-
-        .skill-heading {
-            margin: 44px 0 18px;
-            color: var(--text-muted);
-        }
-
-        .skills-intro {
-            color: var(--text-muted);
-            margin-top: -20px;
-            margin-bottom: 28px;
-        }
-
-        .skill-tag {
-            padding: 13px 20px;
-            font-size: 0.92rem;
-        }
-
-        .contact-grid {
+        .course-grid {
             display: grid;
-            grid-template-columns: 1fr 0.8fr;
-            gap: clamp(48px, 10vw, 150px);
-            padding: 24px 0 80px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
         }
 
-        .contact-copy > p {
-            max-width: 370px;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin: 26px 0 34px;
-        }
-
-        .footer-cta {
-            font-size: clamp(2.7rem, 7vw, 6.5rem);
-            line-height: 0.98;
-            letter-spacing: -0.065em;
-            text-transform: none;
-        }
-
-        .contact-detail {
-            display: block;
-            width: fit-content;
-            margin: 12px 0;
-            font-size: 1rem;
-        }
-
-        .contact-detail span {
-            color: var(--accent);
-            margin-left: 8px;
-        }
-
-        .contact-form {
+        .course-card {
             display: flex;
+            min-width: 0;
             flex-direction: column;
-            align-items: flex-start;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
         }
 
-        .contact-form label {
-            margin: 18px 0 8px;
-            font-size: 0.82rem;
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--glass-border-accent);
+            background-color: var(--glass-bg-hover);
         }
 
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            border: 0;
-            border-bottom: 1px solid var(--line);
-            border-radius: 0;
-            padding: 12px 0;
-            background: transparent;
-            color: var(--text-main);
-            font: inherit;
-            resize: vertical;
+        .course-art {
+            display: grid;
+            min-height: 190px;
+            place-items: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 153, 0, 0.2), transparent 35%),
+                linear-gradient(135deg, rgba(20, 110, 180, 0.2), rgba(19, 25, 33, 0.15));
         }
 
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: 0;
-            border-color: var(--accent);
+        .course-art svg {
+            width: min(76%, 300px);
+            height: 150px;
         }
 
-        .contact-form input::placeholder,
-        .contact-form textarea::placeholder {
-            color: #a4a198;
-        }
-
-        .form-submit {
-            border: 0;
-            margin-top: 26px;
-            cursor: pointer;
-        }
-
-        .form-note {
-            color: var(--text-muted);
-            font-size: 0.76rem;
-            line-height: 1.5;
-            margin-top: 14px;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--line);
-            padding: 24px 0 0;
+        .course-content {
             display: flex;
-            flex-wrap: wrap;
+            flex: 1;
+            flex-direction: column;
+            padding: 24px;
+        }
+
+        .course-label {
+            margin-bottom: 8px;
+            color: var(--amz-prime-blue);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .course-content h3 {
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+
+        .course-content p {
+            margin-bottom: 22px;
+            color: var(--text-secondary);
+        }
+
+        .course-action {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            color: var(--text-muted);
-            font-size: 0.8rem;
+            gap: 8px;
+            margin-top: auto;
+            color: var(--amz-orange);
+            font-weight: 700;
         }
 
-        .footer-bottom .footer-links {
-            justify-content: flex-start;
-            gap: 24px;
-            margin: 0;
+        .course-card:hover .course-action {
+            color: #FFC15A;
         }
 
-        .footer-bottom .footer-links a {
-            font-size: 0.82rem;
+        footer {
+            padding-block: 24px 36px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-align: center;
         }
 
-        .footer-bottom .back-top {
-            color: var(--text-main);
-        }
-
-        .sound-toggle {
-            bottom: 28px;
-            right: 28px;
-            border-color: var(--line);
-            backdrop-filter: blur(8px);
-        }
-
-        .bar {
-            background-color: var(--text-main);
-        }
-
-        .sound-toggle.playing .bar {
-            background-color: var(--accent);
-        }
-
-        @media (max-width: 900px) {
-            header {
-                padding: 24px 6vw;
+        @media (max-width: 640px) {
+            .container {
+                width: min(100% - 28px, 1040px);
             }
 
-            .hero {
-                min-height: 90svh;
-                padding-top: 140px;
+            main {
+                padding-top: 28px;
             }
 
-            .hero-title {
-                font-size: clamp(3.6rem, 12vw, 6rem);
+            .course-grid {
+                grid-template-columns: 1fr;
             }
 
-            .hero-note {
-                right: auto;
-                left: 6vw;
-                bottom: 35px;
+            .course-art {
+                min-height: 165px;
             }
 
             .section-heading {
-                align-items: flex-start;
+                align-items: start;
                 flex-direction: column;
-                gap: 0;
-            }
-
-            .section-aside {
-                margin: -20px 0 20px;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 42px;
-            }
-
-            .footer-bottom {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-
-        @media (max-width: 560px) {
-            section {
-                padding: 82px 0;
-            }
-
-            header {
-                padding: 20px 6vw;
-            }
-
-            .nav-links a {
-                margin-left: 16px;
-                font-size: 0.78rem;
-            }
-
-            .hero {
-                min-height: 90svh;
-                padding-top: 125px;
-            }
-
-            .hero-role {
-                max-width: 280px;
-                line-height: 1.8;
-                font-size: 0.62rem;
-            }
-
-            .hero-title {
-                font-size: clamp(3.15rem, 14vw, 4.7rem);
-                letter-spacing: -0.07em;
-            }
-
-            .hero-actions {
-                gap: 20px;
-            }
-
-            .hero-actions .btn {
-                padding: 15px 19px;
-                font-size: 0.9rem;
-            }
-
-            .works-grid {
-                gap: 36px;
-            }
-
-            .work-card:nth-child(n) {
-                grid-column: span 12;
-            }
-
-            .work-img-wrapper {
-                padding-top: 88%;
-            }
-
-            .footer-cta {
-                font-size: clamp(2.6rem, 12vw, 4rem);
-            }
-
-            .footer-bottom .footer-links {
-                flex-wrap: wrap;
-                gap: 14px 22px;
-            }
-
-            .sound-toggle {
-                bottom: 18px;
-                right: 18px;
-            }
-        }
-
-        @media (hover: none), (pointer: coarse) {
-            * {
-                cursor: auto;
-            }
-
-            .cursor-dot,
-            .cursor-trail {
-                display: none;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
             *,
             *::before,
             *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
-            }
-        }
-
-        /* MOBILE RESPONSIVE */
-        @media (max-width: 900px) {
-            * {
-                cursor: auto;
-            }
-
-            /* Tắt custom cursor trên mobile */
-            .cursor-dot,
-            .cursor-trail {
-                display: none;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .work-card:nth-child(n) {
-                grid-column: auto;
-                margin-top: 0;
-            }
-
-            .works-grid {
-                grid-template-columns: 1fr;
-                gap: 36px;
-            }
-
-            .hero-title {
-                font-size: 3.5rem;
-            }
-
-            .sound-toggle {
-                bottom: 20px;
-                right: 20px;
-                width: 40px;
-                height: 40px;
             }
         }
     </style>
 </head>
 
 <body>
-
-    <!-- CUSTOM CURSOR DOM -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-trail">
-        <span class="cursor-text">VIEW</span>
-    </div>
-
-    <!-- AUDIO TOGGLE BUTTON -->
-    <button class="sound-toggle interactive-hover" id="sound-btn" type="button" aria-label="Bật âm thanh">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-    </button>
+    <div class="ambient-glow glow-orange" aria-hidden="true"></div>
+    <div class="ambient-glow glow-blue" aria-hidden="true"></div>
 
     <header>
-        <a class="logo brand-font" href="#hero" aria-label="Hoàng Châu — về đầu trang">HC<span>.</span></a>
-        <nav class="nav-links">
-            <a href="#about" class="interactive-hover">Giới thiệu</a>
-            <a href="#works" class="interactive-hover">Dự án</a>
-            <a href="#contact" class="interactive-hover">Liên hệ</a>
+        <nav class="navigation container" aria-label="Điều hướng chính">
+            <a class="brand" href="#top">GÓC HỌC TẬP <span>·</span> CHÂU</a>
+            <a class="nav-link" href="#courses">Các bài học <span aria-hidden="true">↓</span></a>
         </nav>
     </header>
 
-    <main>
-        <!-- HERO -->
-        <section id="hero" class="hero container">
-            <p class="hero-role">SENIOR GRAPHIC DESIGNER <span>·</span> VISUAL & CREATIVE DESIGNER</p>
-            <h1 class="hero-title">Nguyễn Ngọc<br>Hoàng Châu<span class="title-mark">.</span></h1>
-            <p class="hero-name-en">CHAU NGUYEN <span>—</span> SAIGON, VIETNAM</p>
-            <p class="hero-intro">Tinh tế, sáng tạo và lấy trải nghiệm người dùng làm trọng tâm.</p>
-            <div class="hero-actions">
-                <a href="#works" class="btn interactive-hover magnetic">Khám phá dự án <span aria-hidden="true">↘</span></a>
-                <a href="#contact" class="text-link interactive-hover">Liên hệ <span aria-hidden="true">↗</span></a>
-            </div>
-            <p class="hero-note">DESIGN WITH INTENTION — EST. IN SAIGON</p>
+    <main id="top" class="container">
+        <section class="hero glass" aria-labelledby="intro-title">
+            <p class="eyebrow">Sinh viên UEH</p>
+            <h1 id="intro-title">Nguyễn Ngọc Hoàng Châu</h1>
+            <p class="hero-copy">
+                Chào mừng bạn đến với góc học tập của mình — nơi tổng hợp các bài thực hành
+                về phát triển giao diện web và lập trình JavaScript.
+            </p>
+            <a class="primary-link" href="#courses">Khám phá bài học <span aria-hidden="true">→</span></a>
         </section>
 
-        <!-- ABOUT -->
-        <section id="about" class="container">
-            <div class="about-grid">
-                <div>
-                    <p class="eyebrow">01 / VỀ TÔI</p>
-                    <h2 class="section-title">Tư duy thiết kế<br>có chủ đích.</h2>
-                </div>
-                <div class="about-text">
-                    <p>Xin chào, tôi là <strong>Châu</strong> — một nhà thiết kế sáng tạo yêu thích cách những ý tưởng
-                        được kể bằng hình ảnh. Tôi phát triển giải pháp thị giác từ chiến lược thương hiệu đến trải
-                        nghiệm số, cân bằng giữa thẩm mỹ, tính nhất quán và mục tiêu kinh doanh.</p>
-                    <p>Tôi có kinh nghiệm xây dựng <strong>Brand Identity, Key Visual, ấn phẩm truyền thông, digital
-                            marketing và UI/UX</strong>. Trong mỗi dự án, tôi luôn tìm kiếm cách làm rõ thông điệp và
-                        tạo ra trải nghiệm có ý nghĩa — đồng thời ứng dụng công cụ GenAI như một chất xúc tác cho quá
-                        trình sáng tạo.</p>
-                    <a class="inline-link interactive-hover" href="https://nnhchau91.wordpress.com/" target="_blank"
-                        rel="noopener noreferrer">Đọc thêm câu chuyện của tôi <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- WORKS -->
-        <section id="works" class="container">
-            <p class="eyebrow">02 / TUYỂN CHỌN</p>
+        <section id="courses" class="courses" aria-labelledby="courses-title">
             <div class="section-heading">
-                <h2 class="section-title">Một vài dự án<br>tiêu biểu.</h2>
-                <p class="section-aside">Ý tưởng tốt tạo nên kết nối.<br>Thiết kế tốt khiến kết nối ấy bền lâu.</p>
+                <div>
+                    <p class="eyebrow">Nội dung học tập</p>
+                    <h2 id="courses-title">Chọn chủ đề</h2>
+                </div>
+                <p>Mở một chủ đề để xem các bài thực hành.</p>
             </div>
-            <div class="works-grid">
 
-                <!-- Project 1 -->
-                <a href="https://nnhchau91.wordpress.com/" target="_blank" rel="noopener noreferrer"
-                    aria-label="Xem dự án nhận diện thương hiệu Lumina" class="work-card project-hover">
-                    <div class="work-card-inner">
-                        <div class="work-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&q=80&w=1200"
-                                alt="Không gian làm việc sáng tạo với các ấn phẩm thiết kế thương hiệu">
-                            <div class="glare"></div>
-                        </div>
+            <div class="course-grid">
+                <a class="course-card glass" href="CSS-CoBan/index.html" aria-label="Mở nội dung CSS cơ bản">
+                    <div class="course-art">
+                        <svg viewBox="0 0 320 160" role="img" aria-label="Minh họa mã HTML và CSS">
+                            <rect x="34" y="24" width="252" height="112" rx="14" fill="#131921" stroke="rgba(255,255,255,.25)" />
+                            <path d="M34 48h252" stroke="rgba(255,255,255,.2)" />
+                            <circle cx="52" cy="36" r="4" fill="#FF9900" />
+                            <circle cx="66" cy="36" r="4" fill="#00A8E1" />
+                            <circle cx="80" cy="36" r="4" fill="#D5D9D9" />
+                            <path d="m75 77-15 12 15 12M105 101l13-24M143 101l15-12-15-12" fill="none" stroke="#FF9900" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" />
+                            <rect x="184" y="70" width="64" height="10" rx="5" fill="#00A8E1" opacity=".8" />
+                            <rect x="184" y="91" width="42" height="8" rx="4" fill="#D5D9D9" opacity=".65" />
+                        </svg>
                     </div>
-                    <div class="work-info">
-                        <p class="work-tags">Brand Identity <span>↗</span></p>
-                        <h3 class="work-title">Lumina — Dấu ấn thương hiệu</h3>
+                    <div class="course-content">
+                        <span class="course-label">Giao diện web</span>
+                        <h3>CSS Cơ bản</h3>
+                        <p>Làm quen với cấu trúc trang, cách trình bày nội dung và các thành phần giao diện bằng HTML, CSS.</p>
+                        <span class="course-action">Xem bài học <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
-                <!-- Project 2 -->
-                <a href="https://nnhchau91.wordpress.com/" target="_blank" rel="noopener noreferrer"
-                    aria-label="Xem dự án chiến dịch thị giác Aura" class="work-card project-hover">
-                    <div class="work-card-inner">
-                        <div class="work-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&q=80&w=1200"
-                                alt="Bố cục thiết kế bao bì mỹ phẩm với phong cách tối giản">
-                            <div class="glare"></div>
-                        </div>
+                <a class="course-card glass" href="JavaScript-Labs/index.html" aria-label="Mở nội dung JavaScript">
+                    <div class="course-art">
+                        <svg viewBox="0 0 320 160" role="img" aria-label="Minh họa biểu tượng JavaScript">
+                            <rect x="78" y="20" width="164" height="120" rx="16" fill="#FF9900" />
+                            <path d="M110 101c5 9 13 13 24 13 12 0 20-6 20-17 0-9-5-14-19-20-10-4-14-7-14-13 0-5 4-9 10-9 7 0 11 3 15 9l8-6c-5-9-12-13-23-13-13 0-21 8-21 19 0 9 5 15 19 20 10 4 14 7 14 13 0 5-4 9-11 9-8 0-13-4-17-12z" fill="#131921" />
+                            <path d="M168 56h47v10h-18v47h-11V66h-18z" fill="#131921" />
+                        </svg>
                     </div>
-                    <div class="work-info">
-                        <p class="work-tags">Key Visuals & Campaigns <span>↗</span></p>
-                        <h3 class="work-title">Aura — Chạm vào tự nhiên</h3>
-                    </div>
-                </a>
-
-                <!-- Project 3 -->
-                <a href="https://nnhchau91.wordpress.com/" target="_blank" rel="noopener noreferrer"
-                    aria-label="Xem dự án giao diện FinTech" class="work-card project-hover">
-                    <div class="work-card-inner">
-                        <div class="work-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200"
-                                alt="Tác phẩm nghệ thuật số trừu tượng với hình khối và màu sắc sống động">
-                            <div class="glare"></div>
-                        </div>
-                    </div>
-                    <div class="work-info">
-                        <p class="work-tags">UI/UX & Web <span>↗</span></p>
-                        <h3 class="work-title">Fintech — Tài chính dễ hiểu</h3>
+                    <div class="course-content">
+                        <span class="course-label">Lập trình</span>
+                        <h3>JavaScript</h3>
+                        <p>Khám phá cú pháp, hàm, mảng, DOM và cách tạo tương tác cho trang web qua các bài lab.</p>
+                        <span class="course-action">Xem bài học <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
-
-                <!-- Project 4 -->
-                <a href="https://nnhchau91.wordpress.com/" target="_blank" rel="noopener noreferrer"
-                    aria-label="Xem dự án nghệ thuật ứng dụng GenAI" class="work-card project-hover">
-                    <div class="work-card-inner">
-                        <div class="work-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=1200"
-                                alt="Tuyển tập thiết kế đồ họa và thử nghiệm nghệ thuật số">
-                            <div class="glare"></div>
-                        </div>
-                    </div>
-                    <div class="work-info">
-                        <p class="work-tags">GenAI Artworks <span>↗</span></p>
-                        <h3 class="work-title">Synthetic Nature — Thử nghiệm hình ảnh</h3>
-                    </div>
-                </a>
-
-            </div>
-        </section>
-
-        <!-- SKILLS & TOOLS -->
-        <section id="skills" class="container">
-            <p class="eyebrow">03 / NĂNG LỰC</p>
-            <h2 class="section-title">Từ ý tưởng<br>đến trải nghiệm.</h2>
-            <p class="skills-intro">Sự giao thoa giữa nền tảng thiết kế, tư duy hệ thống và công nghệ mới.</p>
-            <h3 class="skill-heading">THIẾT KẾ</h3>
-            <div class="skills-list">
-                <span class="skill-tag interactive-hover">Brand Guidelines</span>
-                <span class="skill-tag interactive-hover">Typography & Layout</span>
-                <span class="skill-tag interactive-hover">Key Visual</span>
-                <span class="skill-tag interactive-hover">UI/UX Design</span>
-                <span class="skill-tag interactive-hover">Digital Marketing</span>
-            </div>
-            <h3 class="skill-heading tools-heading">CÔNG CỤ & QUY TRÌNH</h3>
-            <div class="skills-list">
-                <span class="skill-tag interactive-hover">Adobe Photoshop</span>
-                <span class="skill-tag interactive-hover">Adobe Illustrator</span>
-                <span class="skill-tag interactive-hover">Adobe InDesign</span>
-                <span class="skill-tag interactive-hover">Figma</span>
-                <span class="skill-tag interactive-hover">Generative AI</span>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER / CONTACT -->
-    <footer id="contact" class="container">
-        <p class="eyebrow">04 / KẾT NỐI</p>
-        <div class="contact-grid">
-            <div class="contact-copy">
-                <h2 class="footer-cta brand-font">Cùng tạo nên<br>điều đáng nhớ<span>.</span></h2>
-                <p>Bạn đang có một ý tưởng thú vị? Hãy kể tôi nghe về dự án của bạn.</p>
-                <a class="contact-detail interactive-hover" href="mailto:nnhchau91@gmail.com">nnhchau91@gmail.com <span>↗</span></a>
-                <a class="contact-detail interactive-hover" href="tel:+84943022005">(+84) 943 022 005 <span>↗</span></a>
-            </div>
-            <form class="contact-form" id="contact-form">
-                <label for="contact-name">Tên của bạn</label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A"
-                    required>
-                <label for="contact-email">Email</label>
-                <input id="contact-email" name="email" type="email" autocomplete="email"
-                    placeholder="ban@email.com" required>
-                <label for="contact-message">Lời nhắn</label>
-                <textarea id="contact-message" name="message" rows="3"
-                    placeholder="Kể tôi nghe một chút về dự án..." required></textarea>
-                <button class="btn form-submit interactive-hover magnetic" type="submit">Gửi lời nhắn <span
-                        aria-hidden="true">↗</span></button>
-                <p class="form-note" id="form-note" aria-live="polite">Biểu mẫu sẽ mở ứng dụng email của bạn để gửi lời nhắn.</p>
-            </form>
-        </div>
-        <div class="footer-bottom">
-            <div class="footer-links">
-                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
-                    class="interactive-hover">LinkedIn ↗</a>
-                <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer"
-                    class="interactive-hover">Behance ↗</a>
-                <a href="https://nnhchau91.wordpress.com/" target="_blank" rel="noopener noreferrer"
-                    class="interactive-hover">WordPress ↗</a>
-            </div>
-            <p>© 2026 Nguyễn Ngọc Hoàng Châu. Thiết kế với sự tận tâm.</p>
-            <a href="#hero" class="back-top interactive-hover">Về đầu trang ↑</a>
-        </div>
+    <footer class="container">
+        <p>Góc học tập của Nguyễn Ngọc Hoàng Châu</p>
     </footer>
-
-    <!-- SCRIPTS -->
-    <script>
-        // ==========================================
-        // 1. CUSTOM CURSOR & LERP ANIMATION
-        // ==========================================
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorTrail = document.querySelector('.cursor-trail');
-        const cursorText = document.querySelector('.cursor-text');
-        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let mouseX = 0;
-        let mouseY = 0;
-        let trailX = 0;
-        let trailY = 0;
-
-        if (hasFinePointer) {
-            window.addEventListener('pointermove', event => {
-                mouseX = event.clientX;
-                mouseY = event.clientY;
-                document.body.classList.add('cursor-active');
-                cursorDot.style.transform =
-                    `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-                if (prefersReducedMotion) {
-                    trailX = mouseX;
-                    trailY = mouseY;
-                    cursorTrail.style.transform =
-                        `translate3d(${trailX}px, ${trailY}px, 0) translate(-50%, -50%)`;
-                }
-            }, { passive: true });
-
-            if (!prefersReducedMotion) {
-                function animateCursor() {
-                    trailX += (mouseX - trailX) * 0.14;
-                    trailY += (mouseY - trailY) * 0.14;
-                    cursorTrail.style.transform =
-                        `translate3d(${trailX}px, ${trailY}px, 0) translate(-50%, -50%)`;
-                    requestAnimationFrame(animateCursor);
-                }
-                requestAnimationFrame(animateCursor);
-            }
-
-            document.querySelectorAll('a, button, .interactive-hover').forEach(target => {
-                target.addEventListener('mouseenter', () => {
-                    cursorDot.classList.add('hover-active');
-                    cursorTrail.classList.add('hover-active');
-                    cursorText.textContent = target.classList.contains('project-hover') ? 'VIEW' : 'GO';
-                });
-                target.addEventListener('mouseleave', () => {
-                    cursorDot.classList.remove('hover-active');
-                    cursorTrail.classList.remove('hover-active');
-                });
-            });
-        }
-
-        // ==========================================
-        // 2. 3D CARD TILT & GLARE EFFECT
-        // ==========================================
-        const cards = document.querySelectorAll('.work-card');
-
-        cards.forEach(card => {
-            const inner = card.querySelector('.work-card-inner');
-            const glare = card.querySelector('.glare');
-
-            card.addEventListener('pointermove', event => {
-                if (!hasFinePointer) return;
-                const rect = card.getBoundingClientRect();
-                const x = event.clientX - rect.left;
-                const y = event.clientY - rect.top;
-                const offsetX = (x / rect.width - 0.5) * 2;
-                const offsetY = (y / rect.height - 0.5) * 2;
-                const rotateX = -offsetY * 7;
-                const rotateY = offsetX * 7;
-
-                card.style.transform = `translate3d(${offsetX * 5}px, ${offsetY * 5}px, 0)`;
-                inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-                card.style.setProperty('--pointer-x', `${x}px`);
-                card.style.setProperty('--pointer-y', `${y}px`);
-                glare.style.opacity = '1';
-            });
-
-            card.addEventListener('pointerleave', () => {
-                card.style.transform = 'translate3d(0, 0, 0)';
-                inner.style.transform = 'rotateX(0deg) rotateY(0deg)';
-                glare.style.opacity = '0';
-            });
-        });
-
-        // ==========================================
-        // 3. WEB AUDIO API - TƯƠNG TÁC ÂM THANH
-        // ==========================================
-        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-        const soundBtn = document.getElementById('sound-btn');
-        const formNote = document.getElementById('form-note');
-        let audioCtx;
-        let masterGain;
-        let isMuted = true;
-        let droneStarted = false;
-
-        function initAudio() {
-            if (!AudioContextConstructor) {
-                soundBtn.disabled = true;
-                soundBtn.setAttribute('aria-label', 'Âm thanh không được hỗ trợ trên trình duyệt này');
-                formNote.textContent = 'Trình duyệt này không hỗ trợ Web Audio API.';
-                return false;
-            }
-            if (audioCtx) return true;
-
-            audioCtx = new AudioContextConstructor();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.value = 0;
-            masterGain.connect(audioCtx.destination);
-            return true;
-        }
-
-        function playTone(frequency, endFrequency, duration, volume, type) {
-            if (!audioCtx || isMuted) return;
-            const oscillator = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            const now = audioCtx.currentTime;
-
-            oscillator.type = type;
-            oscillator.frequency.setValueAtTime(frequency, now);
-            oscillator.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
-            gain.gain.setValueAtTime(volume, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-            oscillator.connect(gain);
-            gain.connect(masterGain);
-            oscillator.start(now);
-            oscillator.stop(now + duration);
-        }
-
-        function startAmbientDrone() {
-            if (droneStarted) return;
-
-            const droneGain = audioCtx.createGain();
-            droneGain.gain.value = 0.018;
-            droneGain.connect(masterGain);
-            [
-                { frequency: 110, type: 'sine' },
-                { frequency: 164.81, type: 'triangle' },
-                { frequency: 220, type: 'sine' }
-            ].forEach(note => {
-                const oscillator = audioCtx.createOscillator();
-                oscillator.type = note.type;
-                oscillator.frequency.value = note.frequency;
-                oscillator.connect(droneGain);
-                oscillator.start();
-            });
-            droneStarted = true;
-        }
-
-        document.querySelectorAll('a, button, .interactive-hover').forEach(target => {
-            target.addEventListener('pointerenter', () => {
-                if (hasFinePointer) playTone(780, 520, 0.045, 0.025, 'sine');
-            });
-            target.addEventListener('click', () => playTone(360, 140, 0.08, 0.045, 'triangle'));
-        });
-
-        soundBtn.addEventListener('click', async () => {
-            if (!initAudio()) return;
-            if (audioCtx.state === 'suspended') {
-                try {
-                    await audioCtx.resume();
-                } catch (error) {
-                    formNote.textContent = 'Không thể khởi động âm thanh. Vui lòng thử lại trên trình duyệt của bạn.';
-                    console.error('Không thể khởi động Web Audio API:', error);
-                    return;
-                }
-            }
-
-            isMuted = !isMuted;
-            const now = audioCtx.currentTime;
-            masterGain.gain.cancelScheduledValues(now);
-            masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.2, now, isMuted ? 0.18 : 0.5);
-            soundBtn.classList.toggle('playing', !isMuted);
-            soundBtn.setAttribute('aria-label', isMuted ? 'Bật âm thanh' : 'Tắt âm thanh');
-            soundBtn.setAttribute('aria-pressed', String(!isMuted));
-            if (!isMuted) startAmbientDrone();
-        });
-
-        document.getElementById('contact-form').addEventListener('submit', event => {
-            event.preventDefault();
-            const formData = new FormData(event.currentTarget);
-            const name = formData.get('name').toString().trim();
-            const email = formData.get('email').toString().trim();
-            const message = formData.get('message').toString().trim();
-            const subject = encodeURIComponent(`Lời nhắn từ portfolio — ${name}`);
-            const body = encodeURIComponent(`Tên: ${name}\nEmail: ${email}\n\n${message}`);
-            formNote.textContent = 'Đang mở ứng dụng email để bạn gửi lời nhắn...';
-            window.location.href = `mailto:nnhchau91@gmail.com?subject=${subject}&body=${body}`;
-        });
-
-    </script>
 </body>
 
 </html>
