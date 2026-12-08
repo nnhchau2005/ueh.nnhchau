@@ -17,6 +17,7 @@ function calculateTax(amount) {
 }
     */
 
+//ngắn gọn hơn 2 đoạn code trên/ dưới
 function calculateTax(amount, tax) {
     return amount * tax();
 }
@@ -33,4 +34,4 @@ function calculateTotal(price, quantity) {
 
 /*function calculateTotal(price, quantity) {
     return (price * quantity) + calculateTax(price * quantity);
-}
+}*/
