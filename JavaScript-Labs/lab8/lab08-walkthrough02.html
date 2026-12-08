@@ -6,14 +6,20 @@
   <title>DIV's DIV's Everywhere</title>
   <link rel="stylesheet" type="text/css" href="css/lab08.css" />
   <script type="text/javascript">
-    <noscript>This text only shown if JS is turned off</noscript>
     /* Your first script */
-    alert("Hello World!");
+    //alert("Hello World!");
+    console.log("script within the <head> element"); // thông báo trong F12 Developer Tools Console
+    console.warn("oh no this is a warning");
+    console.error("panic!! error!!");
   </script>
+
+  <!-- Tắt JS trên trình duyệt sẽ hiển thị này = tag <noscript> -->
+  <noscript>This text only shown if JS is turned off</noscript>
+
 </head>
 
 <body>
-  <script type="text/javascript" language="javascript" src="hello.js">
+  <script type="text/javascript" language="javascript" src="js/hello.js">
   </script>
   <header>
     <h1>Many DIVs to illustrate</h1>
@@ -25,6 +31,10 @@
   <div class='movingDiv' id='div4'>This is div 4</div>
   <div class='movingDiv' id='div5'>This is div 5</div>
   <div class='movingDiv' id='div6'>This is div 6</div>
+
+  <div>
+    <p> Note: Bấm F12 > Console và thấy các warning và error</p>
+  </div>
 
 
   <footer>
